@@ -12,9 +12,7 @@ import { PeliculasService } from './peliculas.service';
 
 @Controller('peliculas')
 export class PeliculasController {
-    constructor(
-    private readonly peliculasService: PeliculasService,
-) {}
+    constructor(private readonly peliculasService: PeliculasService) {}
 
     @Get()
     obtenerPeliculas() {

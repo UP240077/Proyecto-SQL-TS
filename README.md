@@ -1,98 +1,133 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🎬 Proyecto-SQL-TS
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST para gestionar un catálogo de **directores** y **películas**, desarrollada como proyecto final de la materia **Bases de Datos Avanzadas**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Construida con **NestJS** y **TypeScript**, conectada a **MySQL** mediante **mysql2** (sin ORM), utilizando consultas SQL puras.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 📋 Requisitos
 
-## Project setup
+| Herramienta | Versión mínima |
+|-------------|---------------|
+| [Node.js](https://nodejs.org/) | 18.x |
+| [MySQL](https://www.mysql.com/) | 8.x |
+| npm | 9.x (incluido con Node.js) |
+
+---
+
+## ⚙️ Variables de entorno
+
+Copia el archivo de ejemplo y completa los valores:
 
 ```bash
-$ npm install
+cp .env.example .env
 ```
 
-## Compile and run the project
+| Variable      | Descripción                          | Ejemplo        |
+|---------------|--------------------------------------|----------------|
+| `DB_HOST`     | Host del servidor MySQL              | `localhost`    |
+| `DB_PORT`     | Puerto de MySQL                      | `3306`         |
+| `DB_USER`     | Usuario de MySQL                     | `root`         |
+| `DB_PASSWORD` | Contraseña de MySQL                  | `root`         |
+| `DB_NAME`     | Nombre de la base de datos           | `peliculas_db` |
+| `PORT`        | Puerto del servidor NestJS (opcional)| `3000`         |
+
+---
+
+## 🗄️ Configuración de la base de datos
+
+Antes de iniciar el servidor, crea el esquema y carga los datos de ejemplo:
+
+
+> Para más detalles sobre el modelo relacional, consulta [`database/README.md`](database/README.md).
+
+
+## 🚀 Instalación y ejecución
 
 ```bash
-# development
-$ npm run start
+# Instalar dependencias
+npm install
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+# Iniciar en modo desarrollo (con hot-reload)
+npm run start:dev
 ```
 
-## Run tests
+---
+
+
+## 📡 Endpoints
+
+La API se ejecuta por defecto en `http://localhost:3000`.
+
+### Directores — `/directores`
+
+| Método   | Ruta              | Descripción                    | Body (JSON)                              |
+|----------|-------------------|--------------------------------|------------------------------------------|
+| `GET`    | `/directores`     | Obtener todos los directores   | —                                        |
+| `GET`    | `/directores/:id` | Obtener un director por ID     | —                                        |
+| `POST`   | `/directores`     | Crear un nuevo director        | `{ "nombre", "nacionalidad" }`           |
+| `PATCH`  | `/directores/:id` | Actualizar un director         | `{ "nombre", "nacionalidad" }`           |
+| `DELETE` | `/directores/:id` | Eliminar un director           | —                                        |
+
+### Películas — `/peliculas`
+
+| Método   | Ruta               | Descripción                             | Body (JSON)                                                  |
+|----------|--------------------|-----------------------------------------|--------------------------------------------------------------|
+| `GET`    | `/peliculas`       | Obtener todas las películas             | —                                                            |
+| `GET`    | `/peliculas/vista` | Obtener películas con nombre de director (vista SQL) | —                                              |
+| `GET`    | `/peliculas/:id`   | Obtener una película por ID             | —                                                            |
+| `POST`   | `/peliculas`       | Crear una nueva película                | `{ "titulo", "genero", "anio", "duracion", "director_id" }`  |
+| `PATCH`  | `/peliculas/:id`   | Actualizar una película                 | `{ "titulo", "genero", "anio", "duracion", "director_id" }`  |
+| `DELETE` | `/peliculas/:id`   | Eliminar una película                   | —                                                            |
+
+### Ejemplo de petición
 
 ```bash
-# unit tests
-$ npm run test
+# Crear un director
+curl -X POST http://localhost:3000/directores \
+  -H "Content-Type: application/json" \
+  -d '{"nombre": "Steven Spielberg", "nacionalidad": "Estadounidense"}'
 
-# e2e tests
-$ npm run test:e2e
+# Crear una película
+curl -X POST http://localhost:3000/peliculas \
+  -H "Content-Type: application/json" \
+  -d '{"titulo": "Jurassic Park", "genero": "Aventura", "anio": 1993, "duracion": 127, "director_id": 1}'
 
-# test coverage
-$ npm run test:cov
+# Consultar la vista (películas + director)
+curl http://localhost:3000/peliculas/vista
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## 📦 Librerías principales
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Producción
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+| Paquete                     | Descripción                                |
+|-----------------------------|--------------------------------------------|
+| `@nestjs/common`            | Decoradores y utilidades de NestJS         |
+| `@nestjs/core`              | Núcleo del framework NestJS                |
+| `@nestjs/config`            | Manejo de variables de entorno con `.env`  |
+| `@nestjs/platform-express`  | Adaptador HTTP basado en Express           |
+| `mysql2`                    | Driver MySQL con soporte para Promises     |
+| `rxjs`                      | Programación reactiva (dependencia de Nest)|
+| `reflect-metadata`          | Soporte de decoradores en TypeScript       |
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Desarrollo
 
-## Resources
+| Paquete              | Descripción                                  |
+|----------------------|----------------------------------------------|
+| `typescript`         | Compilador de TypeScript                     |
+| `jest`               | Framework de pruebas unitarias               |
+| `ts-jest`            | Transformador TypeScript para Jest           |
+| `supertest`          | Pruebas HTTP para endpoints                  |
+| `eslint` + `prettier`| Linting y formateo de código                |
+| `@nestjs/cli`        | CLI de NestJS para generar y compilar        |
+| `@nestjs/testing`    | Utilidades de testing de NestJS              |
 
-Check out a few resources that may come in handy when working with NestJS:
+---
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## 📄 Licencia
 
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Proyecto académico.

@@ -1,0 +1,142 @@
+{
+	"info": {
+		"name": "Proyecto-SQL-TS",
+		"description": "Colección de solicitudes HTTP para la API de Directores y Películas.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		}
+	],
+	"item": [
+		{
+			"name": "Directores",
+			"item": [
+				{
+					"name": "GET Listar directores",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/directores"
+					}
+				},
+				{
+					"name": "GET Obtener director por ID",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/directores/1"
+					}
+				},
+				{
+					"name": "POST Crear director",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Steven Spielberg\",\n  \"nacionalidad\": \"Estadounidense\"\n}"
+						},
+						"url": "{{baseUrl}}/directores"
+					}
+				},
+				{
+					"name": "PATCH Actualizar director",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Steven Allan Spielberg\",\n  \"nacionalidad\": \"Estadounidense\"\n}"
+						},
+						"url": "{{baseUrl}}/directores/1"
+					}
+				},
+				{
+					"name": "DELETE Eliminar director",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/directores/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "Peliculas",
+			"item": [
+				{
+					"name": "GET Listar peliculas",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/peliculas"
+					}
+				},
+				{
+					"name": "GET Obtener pelicula por ID",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/peliculas/1"
+					}
+				},
+				{
+					"name": "GET Vista peliculas (relacion con director)",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/peliculas/vista"
+					}
+				},
+				{
+					"name": "POST Crear pelicula",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Jurassic Park\",\n  \"genero\": \"Aventura\",\n  \"anio\": 1993,\n  \"duracion\": 127,\n  \"director_id\": 1\n}"
+						},
+						"url": "{{baseUrl}}/peliculas"
+					}
+				},
+				{
+					"name": "PATCH Actualizar pelicula",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Jurassic Park\",\n  \"genero\": \"Ciencia Ficcion\",\n  \"anio\": 1993,\n  \"duracion\": 127,\n  \"director_id\": 1\n}"
+						},
+						"url": "{{baseUrl}}/peliculas/1"
+					}
+				},
+				{
+					"name": "DELETE Eliminar pelicula",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/peliculas/1"
+					}
+				}
+			]
+		}
+	]
+}
